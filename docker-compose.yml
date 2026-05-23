@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  chroma-3c:
+    image: chromadb/chroma
+    container_name: chroma-3c
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ma_base_chroma:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+    restart: always
